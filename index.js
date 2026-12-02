@@ -1,10 +1,17 @@
 import Fastify from "fastify";
 
+import fastifyCors from "@fastify/cors";
+
 import userRoutes from "./src/routes/user-routes.js";
 
 const fastify = Fastify({
   logger: true,
 });
+
+fastify.register(fastifyCors, {
+  origin: 'http://localhost:5500',
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH'], 
+})
 
 
 fastify.register(userRoutes, {
