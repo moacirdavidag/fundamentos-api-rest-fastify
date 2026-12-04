@@ -1,44 +1,43 @@
+
 import UsuarioRepository from "../repositories/user-repository.js";
 
-// É responsável por tratar os dados / regras de negócio
 export default function UsuarioService() {
   const usuariosRepository = new UsuarioRepository();
+
   const listarUsuarios = () => {
-    const usuarios = usuariosRepository.listarUsuarios();
-    return usuarios;
+    return usuariosRepository.listarUsuarios();
+  };
+
+  const listarInteresse = () => {
+    return usuariosRepository.listarInteresses();
   };
 
   const obterUsuarioPorId = (id) => {
     const idNumerico = Number(id);
 
-    const usuario = usuariosRepository.obterUsuarioPorId(idNumerico);
+    return usuariosRepository.obterUsuarioPorId(idNumerico) ?? null;
+  };
 
-    return usuario ?? null;
+  const listarInteressesporId = (id) => {
+    const idNumerico = Number(id);
+
+    return usuariosRepository.obterInteressesPorUsuarioId(idNumerico) ?? null;
   };
 
   const criarUsuario = (usuario) => {
-    // Destructuring
-
-    const { nome, idade, cidade, hobbies } = usuario;
+    const { nome, idade, cidade } = usuario;
 
     const usuarioObjeto = {
       nome,
       idade,
       cidade,
-      hobbies,
     };
 
-    if (!nome) {
-      return "nome_obrigatorio";
-    }
+    if (!nome) return "nome_obrigatorio";
 
-    if (!idade) {
-      return "idade_obrigatoria";
-    }
+    if (!idade) return "idade_obrigatoria";
 
-    const usuarioCriado = usuariosRepository.criarUsuario(usuarioObjeto);
-
-    return usuarioCriado;
+    return usuariosRepository.criarUsuario(usuarioObjeto);
   };
 
   const excluirUsuario = (id) => {
@@ -50,15 +49,37 @@ export default function UsuarioService() {
       return "usuario_nao_existe";
     }
 
-    const resposta = usuariosRepository.excluirUsuario(idNumerico);
-
-    return resposta;
+    return usuariosRepository.excluirUsuario(idNumerico);
   };
+
+  const cadastrarInteresse = (novoInteresse) => {
+  const { usuarioId, interesses } = novoInteresse;
+
+  if (!usuarioId || !interesses) {
+    return "dados_obrigatorios";
+  }
+
+  const usuarioExiste = usuariosRepository.obterUsuarioPorId(
+    Number(usuarioId)
+  );
+
+  if (!usuarioExiste) {
+    return "usuario_nao_existe";
+  }
+
+  return usuariosRepository.cadastrarInteresse({
+    usuarioId: Number(usuarioId),
+    interesses,
+  });
+};
 
   return {
     listarUsuarios,
+    listarInteresse,
     obterUsuarioPorId,
+    listarInteressesporId,
     criarUsuario,
     excluirUsuario,
+    cadastrarInteresse,
   };
 }
