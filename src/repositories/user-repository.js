@@ -5,14 +5,23 @@ let usuarios = [
     nome: "Mário Eduardo",
     idade: 19,
     cidade: "Brasília",
-    hobbies: "Academia",
   },
   {
     id: 2,
     nome: "Moacir David",
     idade: 24,
     cidade: "Marizópolis",
-    hobbies: "Jogos, plantas, leitura, escrita",
+  },
+];
+
+let listaInteresses = [
+  {
+    id: 1,
+    interesses: "Jogar e Ler",
+  },
+  {
+    id: 2,
+    interesses: "Ler, Estudar e Ler",
   },
 ];
 
@@ -39,6 +48,19 @@ export default function UsuarioRepository() {
     return usuarios;
   };
 
+  const cadastrarInteresse = (novoInteresse) => {
+  const idInteresse = listaInteresses.length + 1;
+
+  const interesse = {
+    id: idInteresse,
+    ...novoInteresse,
+  };
+
+  listaInteresses.push(interesse);
+
+  return interesse;
+};
+
   const excluirUsuario = (id) => {
     const indiceUsuarioParaExcluir = usuarios.findIndex(
       (user) => user.id === id,
@@ -49,8 +71,21 @@ export default function UsuarioRepository() {
     return "Usuário excluído com sucesso!";
   };
 
-  return {
+  const listarInteresses = () => {
+    return listaInteresses;
+  };
+
+  const obterInteressesPorUsuarioId = (id) => {
+    const interesse = listaInteresses.find((item) => id === item.id);
+    return interesse;
+  }
+
+ console.log(obterInteressesPorUsuarioId(1));
+
+ return {
     listarUsuarios,
+    listarInteresses,
+    obterInteressesPorUsuarioId,
     obterUsuarioPorId,
     criarUsuario,
     excluirUsuario,

@@ -10,6 +10,9 @@ export default function userRoutes(app) {
   app.get('/:id', userController.listarUsuarioPorId);
   app.post('/', userController.criarUsuario);
   app.delete('/:id', userController.excluirUsuario)
+  app.get("/listaInteresses", userController.listarInteresse);
+  app.get("/listaInteresses/:id", userController.listarInteressesporId);
+  app.post("/listaInteresses", userController.cadastrarInteresse);
 }
 
 
