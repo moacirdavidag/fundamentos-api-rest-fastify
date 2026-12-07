@@ -49,17 +49,44 @@ export default function UsuarioRepository() {
   };
 
   const cadastrarInteresse = (novoInteresse) => {
-  const idInteresse = listaInteresses.length + 1;
+    const idInteresse = listaInteresses.length + 1;
 
-  const interesse = {
-    id: idInteresse,
-    ...novoInteresse,
+    // Refatorar obedecendo o princípio de responsabilidade única (SRP)
+
+    const { usuarioId, interesses } = novoInteresse;
+
+    const interesseExistente = listaInteresses.find(
+      (interesse) => interesse.id === usuarioId,
+    );
+
+    const interesseAdicionado = interesseExistente ? String(novoInteresse?.interesses).concat(`, ${interesses}`) : null;
+
+    console.log(`# Interessado adicionado: ${interesseAdicionado}`);
+
+    const novoArrayInteresses = listaInteresses.map((interesse) => {
+      if (interesse.id === usuarioId) {
+        return {
+          ...interesse,
+          interesses: interesseAdicionado,
+        };
+      }
+      return interesse;
+    });
+
+    const interesse = {
+      id: idInteresse,
+      ...novoInteresse,
+    };
+
+    if (interesseAdicionado) {
+      listaInteresses = novoArrayInteresses;
+      return interesse;
+    }
+
+    listaInteresses.push(interesse);
+
+    return interesse;
   };
-
-  listaInteresses.push(interesse);
-
-  return interesse;
-};
 
   const excluirUsuario = (id) => {
     const indiceUsuarioParaExcluir = usuarios.findIndex(
@@ -78,16 +105,17 @@ export default function UsuarioRepository() {
   const obterInteressesPorUsuarioId = (id) => {
     const interesse = listaInteresses.find((item) => id === item.id);
     return interesse;
-  }
+  };
 
- console.log(obterInteressesPorUsuarioId(1));
+  console.log(obterInteressesPorUsuarioId(1));
 
- return {
+  return {
     listarUsuarios,
     listarInteresses,
     obterInteressesPorUsuarioId,
     obterUsuarioPorId,
     criarUsuario,
     excluirUsuario,
+    cadastrarInteresse,
   };
 }
