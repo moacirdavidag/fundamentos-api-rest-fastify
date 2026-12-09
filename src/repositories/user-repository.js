@@ -5,14 +5,12 @@ let usuarios = [
     nome: "Mário Eduardo",
     idade: 19,
     cidade: "Brasília",
-    hobbies: "Academia",
   },
   {
     id: 2,
     nome: "Moacir David",
     idade: 24,
     cidade: "Marizópolis",
-    hobbies: "Jogos, plantas, leitura, escrita",
   },
 ];
 
@@ -38,6 +36,8 @@ export default function UsuarioRepository() {
 
     return usuarios;
   };
+
+    
 
   const excluirUsuario = (id) => {
     const indiceUsuarioParaExcluir = usuarios.findIndex(

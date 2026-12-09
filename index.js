@@ -9,7 +9,7 @@ const fastify = Fastify({
 });
 
 fastify.register(fastifyCors, {
-  origin: 'http://localhost:5500',
+  origin: '*',
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH'], 
 })
 
