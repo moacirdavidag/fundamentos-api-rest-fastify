@@ -1,6 +1,7 @@
 
 import UsuarioService from "../services/user-service.js";
 
+
 export default function UserController() {
   const usuarioService = new UsuarioService();
 
@@ -68,6 +69,18 @@ export default function UserController() {
     return reply.status(204).send();
   };
 
+  const excluirInteresse = (request, reply) => {
+    const { id } = request.params;
+
+    const interesseExcluido = usuarioService.excluirInteresse(id);
+
+    if (interesseExcluido === "interesse_nao_existe") {
+      return reply.status(404).send("O interesse não existe!");
+    }
+
+    return reply.status(204).send();
+  };
+
   const cadastrarInteresse = (request, reply) => {
   const { body } = request;
 
@@ -92,5 +105,6 @@ export default function UserController() {
     listarInteresse,
     listarInteressesporId,
     cadastrarInteresse,
+    excluirInteresse,
   };
 }

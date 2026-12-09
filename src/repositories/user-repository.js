@@ -14,17 +14,6 @@ let usuarios = [
   },
 ];
 
-let listaInteresses = [
-  {
-    id: 1,
-    interesses: "Jogar e Ler",
-  },
-  {
-    id: 2,
-    interesses: "Ler, Estudar e Ler",
-  },
-];
-
 export default function UsuarioRepository() {
   const listarUsuarios = () => {
     return usuarios;
@@ -48,45 +37,7 @@ export default function UsuarioRepository() {
     return usuarios;
   };
 
-  const cadastrarInteresse = (novoInteresse) => {
-    const idInteresse = listaInteresses.length + 1;
-
-    // Refatorar obedecendo o princípio de responsabilidade única (SRP)
-
-    const { usuarioId, interesses } = novoInteresse;
-
-    const interesseExistente = listaInteresses.find(
-      (interesse) => interesse.id === usuarioId,
-    );
-
-    const interesseAdicionado = interesseExistente ? String(novoInteresse?.interesses).concat(`, ${interesses}`) : null;
-
-    console.log(`# Interessado adicionado: ${interesseAdicionado}`);
-
-    const novoArrayInteresses = listaInteresses.map((interesse) => {
-      if (interesse.id === usuarioId) {
-        return {
-          ...interesse,
-          interesses: interesseAdicionado,
-        };
-      }
-      return interesse;
-    });
-
-    const interesse = {
-      id: idInteresse,
-      ...novoInteresse,
-    };
-
-    if (interesseAdicionado) {
-      listaInteresses = novoArrayInteresses;
-      return interesse;
-    }
-
-    listaInteresses.push(interesse);
-
-    return interesse;
-  };
+    
 
   const excluirUsuario = (id) => {
     const indiceUsuarioParaExcluir = usuarios.findIndex(
@@ -98,24 +49,10 @@ export default function UsuarioRepository() {
     return "Usuário excluído com sucesso!";
   };
 
-  const listarInteresses = () => {
-    return listaInteresses;
-  };
-
-  const obterInteressesPorUsuarioId = (id) => {
-    const interesse = listaInteresses.find((item) => id === item.id);
-    return interesse;
-  };
-
-  console.log(obterInteressesPorUsuarioId(1));
-
   return {
     listarUsuarios,
-    listarInteresses,
-    obterInteressesPorUsuarioId,
     obterUsuarioPorId,
     criarUsuario,
     excluirUsuario,
-    cadastrarInteresse,
   };
 }

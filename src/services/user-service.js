@@ -1,15 +1,17 @@
 
 import UsuarioRepository from "../repositories/user-repository.js";
+import InteressesRepository from "../repositories/interesses-repository.js";
 
 export default function UsuarioService() {
   const usuariosRepository = new UsuarioRepository();
+  const interesseRepository = new InteressesRepository();
 
   const listarUsuarios = () => {
     return usuariosRepository.listarUsuarios();
   };
 
-  const listarInteresse = () => {
-    return usuariosRepository.listarInteresses();
+  const listarInteresses = () => {
+    return interesseRepository.listarInteresses();
   };
 
   const obterUsuarioPorId = (id) => {
@@ -21,7 +23,7 @@ export default function UsuarioService() {
   const listarInteressesporId = (id) => {
     const idNumerico = Number(id);
 
-    return usuariosRepository.obterInteressesPorUsuarioId(idNumerico) ?? null;
+    return interesseRepository.obterInteressesPorUsuarioId(idNumerico) ?? null;
   };
 
   const criarUsuario = (usuario) => {
@@ -52,6 +54,18 @@ export default function UsuarioService() {
     return usuariosRepository.excluirUsuario(idNumerico);
   };
 
+  const excluirInteresse = (id) => {
+    const idNumerico = Number(id);
+
+    const interesseExiste = listarInteresses().find((interesse) => interesse.id === idNumerico);
+
+    if (!interesseExiste) {
+      return "interesse_nao_existe";
+    }
+
+    return interesseRepository.excluirInteresse(idNumerico);
+  };
+
   const cadastrarInteresse = (novoInteresse) => {
   const { usuarioId, interesses } = novoInteresse;
 
@@ -67,7 +81,7 @@ export default function UsuarioService() {
     return "usuario_nao_existe";
   }
 
-  return usuariosRepository.cadastrarInteresse({
+  return interesseRepository.cadastrarInteresse({
     usuarioId: Number(usuarioId),
     interesses,
   });
@@ -75,11 +89,12 @@ export default function UsuarioService() {
 
   return {
     listarUsuarios,
-    listarInteresse,
+    listarInteresses,
     obterUsuarioPorId,
     listarInteressesporId,
     criarUsuario,
     excluirUsuario,
+    excluirInteresse,
     cadastrarInteresse,
   };
 }
